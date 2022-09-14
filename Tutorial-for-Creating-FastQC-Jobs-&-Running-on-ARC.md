@@ -1,0 +1,17 @@
+# Setup
+
+To get started, we will run FastQC on raw (not yet trimmed) fastq files. 
+
+To be able to use this script to create jobs for running FastQC on ARC, we first need to **upload our raw fastq files to ARC**.
+
+This can be achieved using the `rsync` command line tool. `rsync` is a good choice because it can pick up where it left off during an upload/download even if the upload/download is suddenly interrupted in the middle of moving a file. It also only uploads/downloads files that are not already present at the destination folder, which means it avoids unnecessary transfer of files, which may be slow for a lot of large files.
+
+The general syntax of `rsync` is `rsync /folder/we/wish/to/upload /folder/we/wish/to/upload/to/`. 
+
+For example, to upload raw fastq files to ARC, we can use a command like:
+
+`rsync -av /local/directory/with/raw/fastq/files username@arc.ucalgary.ca:/path/to/desired/directory/on/arc/`
+
+where we simply replace `local/directory/with/raw/fastq/files/` with the directory where we have our fastq files stored on our local computer, `username@arc.ucalgary.ca` with our real username for ARC, and `/path/to/desired/directory/on/arc/` with the folder on ARC where we want our fastq files to reside. **Note that there is no forward slash ('/') after the name of the first directory we wish to upload -- this means the *entire directory* will be uploaded to our desired location on ARC.** If we had included the trailing '/', then only the *contents* of the raw fastq directory would be uploaded, meaning individual raw fastq files.
+
+For example,  uploaded my raw fastq files to `/work/parkins_lab/project/conrad/raw-fastq/`
