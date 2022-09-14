@@ -20,4 +20,8 @@ where we simply replace
 
 **Note that there is no forward slash ('/') after the name of the first directory we wish to upload -- this means the *entire directory* will be uploaded to our desired location on ARC.** If we had included the trailing '/', then only the *contents* of the raw fastq directory would be uploaded, meaning individual raw fastq files. **Also note the ':' between our username and the directory to which we are uploading.**
 
-For example,  uploaded my raw fastq files to `/work/parkins_lab/project/conrad/raw-fastq/`
+For example, I can upload my raw fastq files residing in `/home/project/raw-fastq-files/` to ARC like so:
+
+`rsync -av /home/project/raw-fastq-files conrad.izydorczyk@arc.ucalgary.ca:/home/conrad.izydorczyk/project/`
+
+This will copy the entire `raw-fastq-files` directory (and all its contents) to `/home/conrad.izydorczyk/project/` on ARC.
