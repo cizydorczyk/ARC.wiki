@@ -1,6 +1,6 @@
 # Setup
 
-To get started, we will run FastQC on raw (not yet trimmed) fastq files. 
+## Upload raw fastq files to ARC 
 
 To be able to use this script to create jobs for running FastQC on ARC, we first need to **upload our raw fastq files to ARC**.
 
