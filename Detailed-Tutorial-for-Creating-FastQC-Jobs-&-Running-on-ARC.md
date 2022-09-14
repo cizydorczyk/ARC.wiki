@@ -11,7 +11,7 @@ This environment can be created using conda like so:
 conda create -n fastqc-env
 
 # Activate conda environment:
-conda activate fastqc-env
+source activate fastqc-env
 
 # Install FastQC:
 conda install -c bioconda fastqc
