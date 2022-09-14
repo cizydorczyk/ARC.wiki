@@ -69,4 +69,18 @@ sample4_2.fq.gz
 
 The script for creating FastQC jobs is a simple Python script and only requires that Python be installed on your computer.
 
-To use this script, go to the [homepage of this GitHub repo](https://github.com/cizydorczyk/ARC/), click the green
+To use this script, go to the [homepage of this GitHub repo](https://github.com/cizydorczyk/ARC/), click the green 'Code' button in the top right, and click 'Download ZIP'.
+
+Simply unzip the file by double clicking on it and extract the contents to wherever you want the Python script to reside.
+
+## Make the Python script executable
+
+To ensure that you can run the Python script as a program, navigate in your terminal to the directory where you extracted the GitHub repo to and use the `chmod` command like so:
+
+```
+# Change directories to downloaded repo:
+cd /path/to/downloaded/repo/
+
+# Make script executable as a program using chmod:
+chmod -x create_arc_fastqc_trimmomatic_unicycler_jobs.py
+```
