@@ -177,7 +177,9 @@ optional arguments:
 
 There are a LOT of options in this script but we shall walk through them one by one and set the appropriate options for creating FastQC jobs.
 
-The first option we need to set is the `--analysis` option. This tells the script which analysis to create jobs for. The options are 'fastqc', 'trimmomatic', and 'unicycler'. Since we are interested in running FastQC, we shall set this option to 'fastqc' like so:
+### The first option we need to set is the `--analysis` option. 
+
+This tells the script which analysis to create jobs for. The options are 'fastqc', 'trimmomatic', and 'unicycler'. Since we are interested in running FastQC, we shall set this option to 'fastqc' like so:
 
 ```
 /path/to/script/create_arc_fastqc_trimmomatic_unicycler_jobs.py --analysis fastqc
