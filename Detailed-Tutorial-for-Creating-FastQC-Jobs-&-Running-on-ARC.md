@@ -1,5 +1,26 @@
 # Setup
 
+## FastQC conda environment
+
+The scripts requires FastQC to be installed in a conda environment on ARC. The conda environment must be named **fastqc-env** (this will be changeable in a future update of the script).
+
+This environment can be created using conda like so:
+
+```
+# Create conda environment:
+conda create -n fastqc-env
+
+# Activate conda environment:
+conda activate fastqc-env
+
+# Install FastQC:
+conda install -c bioconda fastqc
+```
+
+This should work with any (relatively new) version of FastQC. Make sure the conda environment can be activated using `source activate fastqc-env`, as this is the command the script uses to activate the environment.
+
+If the environment is not able to be activated using the above command, try running `conda activate base` first, and then `source activate fastqc-env`. If this fixes the issue, **make sure you activate the base conda environment *prior* to submitting job files created with this script!!!**
+
 ## Upload raw fastq files to ARC 
 
 To be able to use this script to create jobs for running FastQC on ARC, we first need to **upload our raw fastq files to ARC**.
@@ -196,6 +217,7 @@ Since we will be submitting jobs on ARC, we need to specify the relevant ARC par
 * `--memmax` This tells ARC the maximum amount of memory our jobs will use, and in turn, how much memory ARC should give our jobs. While FastQC is not particularly memory intensive, we will set this to **0**, which is a special way of telling ARC to give us all the memory the requested partitions have. *Note that this corresponds to ~12GB for the single and lattice partitions.* We can set this option like so: `--memmax 0`
 * `--maxtime` This tells ARC the maximum amount of time to allow our job to run, specified as HH:MM:SS (e.g. 24:00:00 = 24 hours). FastQC runs quickly, but we will be able to run FastQC on multiple files in a single job later (see `--chunk_size` below). A rule of thumb is that no job should be shorter than 15 minutes in length so as not to waste resources. Even if we run FastQC on ~10 samples (20 files -- forward and reverse reads separately), it should not take too long, so we can set this to 1 hour to be safe but not overly wasteful: `--maxtime 01:00:00`
 
+
 Putting this all together with the above selection of an analysis type, our command should look like:
 
 ```
@@ -232,3 +254,7 @@ The last option we have to set is the `--prefix` option. This is simply a short 
 ```
 /path/to/script/create_arc_fastqc_trimmomatic_unicycler_jobs.py --analysis fastqc --partitions single,lattice --num_threads 8 --memmax 0 --maxtime 01:00:00 --isolate_list /home/project/isolate_list.txt --input_dir /home/conrad.izydorczyk/project/raw-fastq-files/ --output_dir /home/conrad.izydorczyk/project/fastqc-output/ --jobs_dir /home/project/fastqc-jobs/ --chunk_size 10 --fastq_ending .fastq.gz --prefix fqc
 ```
+
+### And that's it!
+
+That completes are call to the script to create fastqc jobs. The script will do the rest and output our job files (.slurm files) into the directory we specified with `--jobs_dir`. This directory can then be uploaded to ARC and the jobs submitted to the scheduler.
