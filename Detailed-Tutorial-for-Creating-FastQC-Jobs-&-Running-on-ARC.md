@@ -179,12 +179,7 @@ There are a LOT of options in this script but we shall walk through them one by 
 
 ### Choose an analysis to create jobs for
 
-The first option we need to set is the `--analysis` option. This tells the script which analysis to create jobs for. The options are 'fastqc', 'trimmomatic', and 'unicycler'. The relevant portion of the help menu is:
-
-```  -an str, --analysis str
-                        Analysis to run, one of: trimmomatic or fastqc.
-                        Required for FastQC and Trimmomatic. (default: None)
-```
+The first option we need to set is the `--analysis` option. This tells the script which analysis to create jobs for. The options are 'fastqc', 'trimmomatic', and 'unicycler'.
 
 Since we are interested in running FastQC, we shall set this option to 'fastqc' like so:
 
@@ -192,3 +187,9 @@ Since we are interested in running FastQC, we shall set this option to 'fastqc' 
 /path/to/script/create_arc_fastqc_trimmomatic_unicycler_jobs.py --analysis fastqc
 ```
 
+### Set the relevant ARC parameters
+
+Since we will be submitting jobs on ARC, we need to specify the relevant ARC parameters that tell the ARC scheduler what resources we are requesting.
+
+* `--partitions` This tells ARC which partitions we wish to use to run our jobs. Safe bets are the **single** and **lattice** partitions, as these are rarely used yet have enough cores for our needs. We can specify multiple partitions using a comma between partition names (with no space before/after the comma). So, if we wish to select both the single and lattice partitions, we would set this to: `--partitions single,lattice`
+* --num_threads tells ARC how many cores we wish to request. This is related to which ARC partitions we wish to use. Assu
