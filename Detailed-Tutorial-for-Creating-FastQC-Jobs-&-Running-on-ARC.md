@@ -201,3 +201,18 @@ Putting this all together with the above selection of an analysis type, our comm
 ```
 /path/to/script/create_arc_fastqc_trimmomatic_unicycler_jobs.py --analysis fastqc --partitions single,lattice --num_threads 8 --memmax 0 --maxtime 01:00:00
 ```
+
+### Set job specific parameters
+
+We now need to tell the script about our input/output files/directories, where our isolate list is, and where we want the script to write our job files to.
+
+* `--isolate_list` sets the path to the isolate list on our machine. This is only used by the script to create job files and does not need to be on ARC. For example, if our isolate list is found in `/home/project/isolate_list.txt`, we can set this to: `--isolate_list /home/project/isolate_list.txt`
+* `--input_dir` This is the directory on ARC containing our raw fastq files. For example, from the Setup section above, this was `--input_dir /home/conrad.izydorczyk/project/raw-fastq-files/`
+* `--output_dir` sets the output directory where FastQC will write all reports to. For example: `--output_dir /home/conrad.izydorczyk/project/fastqc-output/`
+* `--jobs_dir` This is the directory on our local machine where the script will write job scripts (.slurm files) to. These can then be uploaded to ARC and submitted. For example: `--jobs_dir /home/project/fastqc-jobs/`
+
+An important option to set next is the `--chunk_size` option. This tells the script how many FastQC commands to place in a single job script. The greater the number, the longer an individual job will run and the more samples an individual job will process. This can be as low as 1 or as high as the total number of samples. **A good starting place is 10**, which will run FastQC on 20 files total (once for each forward/reverse pair for each sample):
+
+```
+--chunk_size 10
+```
