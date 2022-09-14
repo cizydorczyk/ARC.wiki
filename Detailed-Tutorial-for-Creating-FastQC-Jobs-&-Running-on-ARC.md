@@ -25,3 +25,15 @@ For example, I can upload my raw fastq files residing in `/home/project/raw-fast
 `rsync -av /home/project/raw-fastq-files conrad.izydorczyk@arc.ucalgary.ca:/home/conrad.izydorczyk/project/`
 
 This will copy the entire `raw-fastq-files` directory (and all its contents) to `/home/conrad.izydorczyk/project/` on ARC.
+
+## Create an isolate list
+
+The script requires an isolate list to run. This is a plain text file with each isolate/sample's name on a separate line.
+
+For example, if I have five samples named `sample_1`, `sample_2`, etc., the isolate list should look like:
+
+```sample_1
+sample_2
+sample_3
+sample_4
+sample_5```
