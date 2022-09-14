@@ -18,6 +18,6 @@ where we simply replace
     `username@arc.ucalgary.ca` with our real username for ARC, and 
     `/path/to/desired/directory/on/arc/` with the folder on ARC where we want our fastq files to reside. 
 
-**Note that there is no forward slash ('/') after the name of the first directory we wish to upload -- this means the *entire directory* will be uploaded to our desired location on ARC.** If we had included the trailing '/', then only the *contents* of the raw fastq directory would be uploaded, meaning individual raw fastq files.
+**Note that there is no forward slash ('/') after the name of the first directory we wish to upload -- this means the *entire directory* will be uploaded to our desired location on ARC.** If we had included the trailing '/', then only the *contents* of the raw fastq directory would be uploaded, meaning individual raw fastq files. **Also note the ':' between our username and the directory to which we are uploading.**
 
 For example,  uploaded my raw fastq files to `/work/parkins_lab/project/conrad/raw-fastq/`
