@@ -64,3 +64,9 @@ sample3_2.fastq.gz
 sample4_1.fq.gz
 sample4_2.fq.gz
 ```
+
+# Download & Install the Script.
+
+The script for creating FastQC jobs is a simple Python script and only requires that Python be installed on your computer.
+
+To use this script, go to the [homepage of this GitHub repo](https://github.com/cizydorczyk/ARC/), click the green
