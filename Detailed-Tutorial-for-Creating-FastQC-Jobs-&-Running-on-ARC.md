@@ -191,5 +191,13 @@ Since we are interested in running FastQC, we shall set this option to 'fastqc' 
 
 Since we will be submitting jobs on ARC, we need to specify the relevant ARC parameters that tell the ARC scheduler what resources we are requesting.
 
-* `--partitions` This tells ARC which partitions we wish to use to run our jobs. Safe bets are the **single** and **lattice** partitions, as these are rarely used yet have enough cores for our needs. We can specify multiple partitions using a comma between partition names (with no space before/after the comma). So, if we wish to select both the single and lattice partitions, we would set this to: `--partitions single,lattice`
-* --num_threads tells ARC how many cores we wish to request. This is related to which ARC partitions we wish to use. Assu
+* `--partitions` This tells ARC which partitions we wish to use to run our jobs. Safe bets are the **single** and **lattice** partitions, as these are rarely used yet have enough cores for our needs and should run quickly. We can specify multiple partitions using a comma between partition names (with no space before/after the comma). So, if we wish to select both the single and lattice partitions, we would set this to: `--partitions single,lattice`
+* `--num_threads` tells ARC how many cores we wish to use for each job. This is related to which ARC partitions we wish to use. Assuming we will use the **single** and **lattice** partitions, each of which have 8 cores available, we will set this to 8 like so: `--num_threads 8`
+* `--memmax` This tells ARC the maximum amount of memory our jobs will use, and in turn, how much memory ARC should give our jobs. While FastQC is not particularly memory intensive, we will set this to **0**, which is a special way of telling ARC to give us all the memory the requested partitions have. *Note that this corresponds to ~12GB for the single and lattice partitions.* We can set this option like so: `--memmax 0`
+* `--maxtime` This tells ARC the maximum amount of time to allow our job to run, specified as HH:MM:SS (e.g. 24:00:00 = 24 hours). FastQC runs quickly, but we will be able to run FastQC on multiple files in a single job later (see `--chunk_size` below). A rule of thumb is that no job should be shorter than 15 minutes in length so as not to waste resources. Even if we run FastQC on ~10 samples (20 files -- forward and reverse reads separately), it should not take too long, so we can set this to 1 hour to be safe but not overly wasteful: `--maxtime 01:00:00`
+
+Putting this all together with the above selection of an analysis type, our command should look like:
+
+```
+/path/to/script/create_arc_fastqc_trimmomatic_unicycler_jobs.py --analysis fastqc --partitions single,lattice --num_threads 8 --memmax 0 --maxtime 01:00:00
+```
