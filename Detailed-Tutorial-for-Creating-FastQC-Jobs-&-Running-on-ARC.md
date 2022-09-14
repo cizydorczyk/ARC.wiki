@@ -39,3 +39,28 @@ sample_3
 sample_4
 sample_5
 ```
+This isolate list is **not required on ARC**, and so only needs to exist on your local machine.
+
+## Fastq file naming conventions
+
+All our fastq files in our raw fastq directory we uploaded to ARC must be consistently named. That is, they need:
+
+* To all have the isolate name in their filename
+* To specify which pair (forward or reverse) the file corresponds to with _1 for forward reads and _2 for reverse reads
+* To end with one of: .fastq, .fastq.gz, .fq, or .fq.gz
+
+Proper naming examples include:
+
+```
+sample1_1.fastq
+sample1_2.fastq
+
+sample2_1.fq
+sample2_2.fq
+
+sample3_1.fastq.gz
+sample3_2.fastq.gz
+
+sample4_1.fq.gz
+sample4_2.fq.gz
+```
