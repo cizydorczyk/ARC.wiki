@@ -85,6 +85,8 @@ cd /path/to/downloaded/repo/
 chmod -x create_arc_fastqc_trimmomatic_unicycler_jobs.py
 ```
 
+## Test the script's installation
+
 Test that the script works by typing:
 ```
 /path/to/script/create_arc_fastqc_trimmomatic_unicycler_jobs.py --help
@@ -171,4 +173,13 @@ optional arguments:
                         Required for Unicycler. (default: None)
 ```
 
+# Creating FastQC jobs
+
+There are a LOT of options in this script but we shall walk through them one by one and set the appropriate options for creating FastQC jobs.
+
+The first option we need to set is the `--analysis` option. This tells the script which analysis to create jobs for. The options are 'fastqc', 'trimmomatic', and 'unicycler'. Since we are interested in running FastQC, we shall set this option to 'fastqc' like so:
+
+```
+/path/to/script/create_arc_fastqc_trimmomatic_unicycler_jobs.py --analysis fastqc
+```
 
