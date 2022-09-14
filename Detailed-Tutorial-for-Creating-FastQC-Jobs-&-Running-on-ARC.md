@@ -67,7 +67,7 @@ This isolate list is **not required on ARC**, and so only needs to exist on your
 All our fastq files in our raw fastq directory we uploaded to ARC must be consistently named. They can be gzipped or not. That is, they need:
 
 * To all have the isolate name in their filename
-* To specify which pair (forward or reverse) the file corresponds to with _1 for forward reads and _2 for reverse reads
+* To specify which pair (forward or reverse) the file corresponds to with _1 or _R1 for forward reads and _2 or _R2 for reverse reads
 * To end with one of: .fastq, .fastq.gz, .fq, or .fq.gz
 
 Proper naming examples include:
@@ -239,7 +239,7 @@ An important option to set next is the `--chunk_size` option. This tells the scr
 --chunk_size 10
 ```
 
-Another important option is the `--fastq_ending` option. This tells the script what our fastq files end with, and whether they are gzipped or not. The options are '.fastq', '.fastq.gz', '.fq', and '.fq.gz'. Note that this only specifies the *file extension* of the fastq files, and not the forward/reverse read pairs. All fastq file read pairs must end with _1 or _2 immediately before the file extension. See Naming Conventions above for how fastq files should be named. Depending on how our files are named, the following are all appropriate settings for this option:
+Another important option is the `--fastq_ending` option. This tells the script what our fastq files end with, and whether they are gzipped or not. The options are '.fastq', '.fastq.gz', '.fq', and '.fq.gz'. Note that this only specifies the *file extension* of the fastq files, and not the forward/reverse read pairs. Depending on how our files are named, the following are all appropriate settings for this option:
 
 ```
 --fastq_ending .fastq
@@ -247,6 +247,8 @@ Another important option is the `--fastq_ending` option. This tells the script w
 --fastq_ending .fq
 --fastq_ending .fq.gz
 ```
+
+Similarly, whether paired fastq files end with _1 and _2 or _R1 and _R2 is set with the `--pair_ending` option. If our files end in _R1.fastq.gz for forward reads and _R2.fastq.gz, for example, we would set this option like so: `--pair_ending _R1,_R2`. **Note there is no space between the comma and the endings.**
 
 The last option we have to set is the `--prefix` option. This is simply a short prefix to use for our job names. For example, if we set `--prefix fqc`, our output job files will be named `0.fqc.slurm`, `1.fqc.slurm`, etc. (for as many job files as is required to include all samples, based on chunk size set previously).
 
