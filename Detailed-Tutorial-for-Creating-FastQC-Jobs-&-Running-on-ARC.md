@@ -43,7 +43,7 @@ This isolate list is **not required on ARC**, and so only needs to exist on your
 
 ## Fastq file naming conventions
 
-All our fastq files in our raw fastq directory we uploaded to ARC must be consistently named. That is, they need:
+All our fastq files in our raw fastq directory we uploaded to ARC must be consistently named. They can be gzipped or not. That is, they need:
 
 * To all have the isolate name in their filename
 * To specify which pair (forward or reverse) the file corresponds to with _1 for forward reads and _2 for reverse reads
