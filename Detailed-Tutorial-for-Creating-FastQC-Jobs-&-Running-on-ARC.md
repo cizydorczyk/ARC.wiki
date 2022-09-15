@@ -2,7 +2,7 @@
 
 ## FastQC conda environment
 
-The scripts requires FastQC to be installed in a conda environment on ARC. The conda environment must be named **fastqc-env** (this will be changeable in a future update of the script).
+The script requires FastQC to be installed in a conda environment on ARC. The conda environment must be named **fastqc-env** (this will be changeable in a future update of the script).
 
 This environment can be created using conda like so:
 
