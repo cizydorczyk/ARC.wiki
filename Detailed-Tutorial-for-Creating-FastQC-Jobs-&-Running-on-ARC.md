@@ -104,6 +104,9 @@ cd /path/to/downloaded/repo/
 
 # Make script executable as a program using chmod:
 chmod -x create_arc_fastqc_trimmomatic_unicycler_jobs.py
+
+# Test that the script works by typing:
+/path/to/script/create_arc_fastqc_trimmomatic_unicycler_jobs.py --help
 ```
 
 ## Run as a Python script
@@ -114,14 +117,9 @@ If making the script executable does not work for whatever reason, the script ca
 python /path/to/create_arc_fastqc_trimmomatic_unicycler_jobs.py --help
 ```
 
-## Test the script's installation
+## Script help menu
 
-Test that the script works by typing:
-```
-/path/to/script/create_arc_fastqc_trimmomatic_unicycler_jobs.py --help
-```
-
-You should get a help menu listing all of the script's options like so:
+Regardless of how you run the script (as an executable program or as a python script), you should get the following help menu when testing the installation as above:
 
 ```
 usage: create_arc_trimmomatic_jobs.py [-h] -an str [-nt int] [-mx int] -mt
