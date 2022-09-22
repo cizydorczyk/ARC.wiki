@@ -16,21 +16,23 @@ Conda comes in two flavors: **Anaconda**, which is the main version that comes w
 
 To install conda, use one of the following:
 
+**On Linux (Ubuntu)**
 ```
-# Linux
 ## Download Miniconda:
 wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
 
 ## Install Miniconda:
 bash Miniconda3-latest-Linux-x86_64.sh
+```
 
-# On Mac
+**On Mac**
+```
 ## Download Miniconda:
 wget https://repo.anaconda.com/miniconda/Miniconda3-latest-MacOSX-arm64.sh
 
 ## Install Miniconda:
 bash Miniconda3-latest-MacOSX-arm64.sh
-
+```
 
 # Creating, activating, and deactivating environments
 
