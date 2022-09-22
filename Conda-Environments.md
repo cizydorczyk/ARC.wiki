@@ -88,13 +88,71 @@ This will print all installed environments to your terminal.
 
 # Creating Required Environments
 
-This script requires **three environments**:
+This script requires **three environments on ARC**:
 
 1. **fastqc-env** containing FastQC installed
 2. **trimmomatic-env** containing Trimmomatic installed
 3. **unicycler-env** containing Unicycler installed
 
-These environments *must* be named as indicated above so that the script can find them. In later versions of the script, this behavior will be updated so that you can tell the script the name of your environment, but for now, this is what they must be called.
+These environments *must* be named as indicated above so that the script can find them. In later versions of the script, this behavior will be updated so that you can tell the script the name of your environment, but this is not the case yet.
+
+These environments **must be created on ARC**.
+
+
+## Create FastQC Environment
+
+To run FastQC on ARC, we need it installed in its own environment. This can be done like so **on ARC**:
+
+```
+# Create fastqc-env:
+conda create -n fastqc-env
+
+# Activate fastqc-env:
+conda activate fastqc-env
+
+# Install FastQC:
+conda install -c bioconda fastqc
+
+# Deactivate fastqc-env after installation:
+conda deactivate
+```
+
+## Create Trimmomatic Environment
+
+To run Trimmomatic on ARC, we need it installed in its own environment. This can be done like so **on ARC**:
+
+```
+# Create trimmomatic-env:
+conda create -n trimmomatic-env
+
+# Activate trimmomatic-env:
+conda activate trimmomatic-env
+
+# Install Trimmomatic:
+conda install -c bioconda trimmomatic
+
+# Deactivate Trimmomatic-env after installation:
+conda deactivate
+```
+
+## Create Unicycler Environment
+
+To run Unicycler on ARC, we need it installed in its own environment. This can be done like so **on ARC**:
+
+# Create unicycler-env:
+conda create -n unicycler-env
+
+# Activate unicycler-env:
+conda activate unicycler-env
+
+# Install Unicycler:
+conda install -c bioconda unicycler
+
+# Deactivate unicycler-env after installation:
+conda deactivate
+```
+
+
 
 
 
