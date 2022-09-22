@@ -139,6 +139,7 @@ conda deactivate
 
 To run Unicycler on ARC, we need it installed in its own environment. This can be done like so **on ARC**:
 
+```
 # Create unicycler-env:
 conda create -n unicycler-env
 
