@@ -57,3 +57,7 @@ rsync -av username@arc.ucalgary.ca:/path/to/location/on/arc/fastq-files /local/d
 ```
 
 Again, note that there is no trailing "/" after the `location to copy from` (this time a directory on ARC), since we typically want to copy an entire folder, and not just its contents, to some location on our own machine.
+
+You will be again prompted for your password, so just type it and hit 'Enter', and your files will be downloaded.
+
+**And that's it!**
