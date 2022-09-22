@@ -10,6 +10,28 @@ Conda operates on **environments**, or discrete digital spaces as I think of the
 
 **Environments allow for the compartmentalisation of software** so that different pieces/versions do not interfere with one another.
 
+# Installing conda
+
+Conda comes in two flavors: **Anaconda**, which is the main version that comes with many commonly used programs pre-installed, and **Miniconda**, a bare-bones, lightweight version. The choice of which you use is up to you.
+
+To install conda, use one of the following:
+
+```
+# Linux
+## Download Miniconda:
+wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
+
+## Install Miniconda:
+bash Miniconda3-latest-Linux-x86_64.sh
+
+# On Mac
+## Download Miniconda:
+wget https://repo.anaconda.com/miniconda/Miniconda3-latest-MacOSX-arm64.sh
+
+## Install Miniconda:
+bash Miniconda3-latest-MacOSX-arm64.sh
+
+
 # Creating, activating, and deactivating environments
 
 To create a conda environment, we use the following command:
