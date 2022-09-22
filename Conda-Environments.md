@@ -52,7 +52,7 @@ bash Anaconda3-2022.05-MacOSX-arm64.sh
 
 # Creating, activating, and deactivating environments
 
-To create a conda environment, we use the following command:
+**To create** a conda environment, we use the following command:
 
 ```
 conda create -n <name of environment>
@@ -66,6 +66,7 @@ source activate <name of environment>
 *Note: On ARC, we activate environments using `source` instead of `conda`.*
 
 *Note: Only by activating an environment can we access the software installed within.*
+
 
 
 Once we are finished running whatever software is in our environment (see below), we **deactivate** the environment to return to the base environment like so:
