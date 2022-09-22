@@ -42,18 +42,18 @@ rsync -av /local/directory/with/fastq-files username@arc.ucalgary.ca:/path/to/lo
 
 **Note** that here, when we specify the `location to copy to`, we are first specifying our `username@arc.ucalgary.ca`, followed by a ':', followed by the `location to copy to` **on ARC**. Also note that **there is no space before or after the ":"**.
 
-**Also Note** that there is no forward slash ('/') after the name of the first directory we wish to upload -- this means the *entire directory* will be uploaded to our desired location on ARC. If we had included the trailing '/', then only the *contents* of the raw fastq directory would be uploaded, meaning individual raw fastq files.
+**Also Note** that there is no forward slash ('/') after the name of the first directory we wish to upload -- this means the *entire directory* will be uploaded to our desired location on ARC. If we had included the trailing '/', then only the *contents* of the directory would be uploaded. This can be undesirable if you accidentally upload 300 fastq files into your main project directory instead of a 'fastq-files/' directory.
 
 After running a command like this, you will be prompted for your password (ARC account password). Simply type it and hit 'Enter', and the file upload process will begin.
 
-* `local/directory/with/raw/fastq/files/` with the directory where we have our fastq files stored on our local computer 
-* `username@arc.ucalgary.ca` with our real username for ARC, and 
-* `/path/to/desired/directory/on/arc/` with the folder on ARC where we want our fastq files to reside. 
+# Download Files from ARC
 
- **Also note the ':' between our username and the directory to which we are uploading.**
+Downloading files from ARC using `rsync` simply requires reversing the `location to copy from` and `location to copy to` in the above command.
 
-For example, we can upload our raw fastq files residing in `/home/project/raw-fastq-files/` to ARC like so:
+That is, to download from ARC, we could use a command like so:
 
-`rsync -av /home/project/raw-fastq-files conrad.izydorczyk@arc.ucalgary.ca:/home/conrad.izydorczyk/project/`
+```
+rsync -av username@arc.ucalgary.ca:/path/to/location/on/arc/fastq-files /local/directory/
+```
 
-This will copy the entire `raw-fastq-files` directory (and all its contents) to `/home/conrad.izydorczyk/project/` on ARC.
+Again, note that there is no trailing "/" after the `location to copy from` (this time a directory on ARC), since we typically want to copy an entire folder, and not just its contents, to some location on our own machine.
