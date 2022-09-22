@@ -1,7 +1,8 @@
 Welcome to the ARC wiki!
 
-Select a tutorial from the panel on the right to get started.
+Select a tutorial below or from the panel on the right to get started.
 
 Current tutorials include:
-
+* [Creating and managing `conda` environments]
+* [Uploading and downloading files to and from ARC]
 * [Creating FastQC jobs](https://github.com/cizydorczyk/ARC/wiki/Detailed-Tutorial-for-Creating-FastQC-Jobs-&-Running-on-ARC)
