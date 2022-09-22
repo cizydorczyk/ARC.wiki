@@ -1,21 +1,14 @@
 # What is conda?
 
-Conda comes in two flavors - Anaconda, a full sized version, and Miniconda, a bare-bones version. Regardless, **conda is a package manager**. That is, it is used to manage, install, update, and remove software on your machine.
+**conda is a package manager**. That means it is used to install, update, uninstall, and otherwise manage software on your machine.
 
-What is the advantage of using conda? Answer: it handles dependencies for you. If a program relies on 10 other programs to run, you only need to ask conda to install the main program, and it will automatically find compatible versions of the remaining 10 and install them for you.
+**What is the advantage of using conda?** Answer: it handles dependencies for you, and installation of software is often as simple as a single command.
 
-# What are environments?
+If a program relies on 10 others to run, you only need to ask conda to install the main program; it will automatically find and install the remaining 10 for you.
 
-Environments are discrete, digital "spaces" where conda can install software. Think of them as "rooms", into which conda can put "furniture" (software/programs). When you have conda installed & you fire up your terminal, you are in the **base** environment -- the default room. You are more than welcome to simply install programs here and not think twice about it...
+Conda operates on **environments**, or discrete digital spaces as I think of them. Another analogy is to think of environments as discrete "rooms". Conda can create, modify, and delete these environments, and can install software into specific environments. The **major advantage of environments** is that they allow for the simultaneous installation of software that has conflicting dependencies (multiple pieces of software that require different versions of the same dependency, for example).
 
-But you may want to think twice. Often, various programs depend on specific versions of other programs to work. When a situation arises where you need two different versions of the same software, you will have to pick and choose which you keep, or perhaps will have to constantly specify which version each program should use.
-
-Sounds like a pain.
-
-That's where environments come in. Whenever you wish to install a new program, you can simply ask conda to create a new environment, into which you can then install your desired program. Conda will download all requirements the program has, such as requiring a specific version of python to be installed, into this and only this environment. i.e. It fills the "room" (environment) with "furniture" (your program + its dependencies).
-
-The great thing about rooms? They're discrete. That means that if you enter a different room, you have a fresh start as to what you put in it. Same goes for conda environments -- when you create a new environment, you have a blank slate as to what goes in it. So if two pieces of software require different versions of some dependency, simply install each in a separate environment and voila -- no problems!
-
+**Environments allow for the compartmentalisation of software** so that different pieces/versions do not interfere with one another.
 
 # Creating environments, activating, and deactivating environments
 
