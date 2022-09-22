@@ -74,7 +74,7 @@ Once we are finished running whatever software is in our environment (see below)
 conda deactivate
 ```
 
-*Note we do not need to specify the name of the environment when deactivating.*
+*Note: we do not need to specify the name of the environment when deactivating.*
 
 ## Check Installed Environments
 
