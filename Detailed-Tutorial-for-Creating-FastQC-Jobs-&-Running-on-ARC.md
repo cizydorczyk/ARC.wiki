@@ -1,31 +1,5 @@
 # Setup
 
-## Upload raw fastq files to ARC 
-
-To be able to use this script to create jobs for running FastQC on ARC, we first need to **upload our raw fastq files to ARC**.
-
-This can be achieved using the `rsync` command line tool. `rsync` is a good choice because it can pick up where it left off during an upload/download even if the upload/download is suddenly interrupted in the middle of moving a file. It also only uploads/downloads files that are not already present at the destination folder, which means it avoids unnecessary transfer of files, which may be slow for a lot of large files.
-
-The general syntax of `rsync` is `rsync /folder/we/wish/to/upload /folder/we/wish/to/upload/to/`. 
-
-For example, to upload raw fastq files to ARC, we can use a command like:
-
-`rsync -av /local/directory/with/raw/fastq/files username@arc.ucalgary.ca:/path/to/desired/directory/on/arc/`
-
-where we simply replace 
-
-* `local/directory/with/raw/fastq/files/` with the directory where we have our fastq files stored on our local computer 
-* `username@arc.ucalgary.ca` with our real username for ARC, and 
-* `/path/to/desired/directory/on/arc/` with the folder on ARC where we want our fastq files to reside. 
-
-**Note that there is no forward slash ('/') after the name of the first directory we wish to upload -- this means the *entire directory* will be uploaded to our desired location on ARC.** If we had included the trailing '/', then only the *contents* of the raw fastq directory would be uploaded, meaning individual raw fastq files. **Also note the ':' between our username and the directory to which we are uploading.**
-
-For example, we can upload our raw fastq files residing in `/home/project/raw-fastq-files/` to ARC like so:
-
-`rsync -av /home/project/raw-fastq-files conrad.izydorczyk@arc.ucalgary.ca:/home/conrad.izydorczyk/project/`
-
-This will copy the entire `raw-fastq-files` directory (and all its contents) to `/home/conrad.izydorczyk/project/` on ARC.
-
 ## Create an isolate list
 
 The script requires an isolate list to run. This is a plain text file with each isolate/sample's name on a separate line.
