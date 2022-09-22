@@ -1,6 +1,6 @@
 # What is conda?
 
-Conda comes in two flavors - Anaconda, a full sized version, and Miniconda, a bare-bones version. Regardless, conda is a package manager. That is, it is used to manage, install, update, and remove software on your machine.
+Conda comes in two flavors - Anaconda, a full sized version, and Miniconda, a bare-bones version. Regardless, **conda is a package manager**. That is, it is used to manage, install, update, and remove software on your machine.
 
 What is the advantage of using conda? Answer: it handles dependencies for you. If a program relies on 10 other programs to run, you only need to ask conda to install the main program, and it will automatically find compatible versions of the remaining 10 and install them for you.
 
