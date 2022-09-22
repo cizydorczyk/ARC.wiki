@@ -14,7 +14,7 @@ Conda operates on **environments**, or discrete digital spaces as I think of the
 
 Conda comes in two flavors: **Anaconda**, which is the main version that comes with many commonly used programs pre-installed, and **Miniconda**, a bare-bones, lightweight version. The choice of which you use is up to you.
 
-To install conda, use one of the following. **Please note** that the download links may change for Anaconda: see (the Anaconda Downloads page)[https://www.anaconda.com/products/distribution] or (the Anaconda repo/archive)[https://repo.anaconda.com/archive/] for the latest links.
+To install conda, use one of the following. **Please note** that the download links may change for Anaconda: see (the Anaconda Downloads page)[https://www.anaconda.com/products/distribution] or [the Anaconda repo/archive](https://repo.anaconda.com/archive/) for the latest links.
 
 **On Linux (Ubuntu)**
 ```
