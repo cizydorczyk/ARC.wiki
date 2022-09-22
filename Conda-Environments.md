@@ -23,6 +23,14 @@ wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
 
 ## Install Miniconda:
 bash Miniconda3-latest-Linux-x86_64.sh
+
+### OR ###
+
+## Download Anaconda:
+wget https://repo.anaconda.com/archive/Anaconda3-2022.05-Linux-x86_64.sh
+
+## Install Anaconda:
+bash Anaconda3-2022.05-Linux-x86_64.sh
 ```
 
 **On Mac**
@@ -32,6 +40,14 @@ wget https://repo.anaconda.com/miniconda/Miniconda3-latest-MacOSX-arm64.sh
 
 ## Install Miniconda:
 bash Miniconda3-latest-MacOSX-arm64.sh
+
+### OR ###
+
+## Download Anaconda:
+wget https://repo.anaconda.com/archive/Anaconda3-2022.05-MacOSX-arm64.sh
+
+## Install Anaconda:
+bash Anaconda3-2022.05-MacOSX-arm64.sh
 ```
 
 # Creating, activating, and deactivating environments
