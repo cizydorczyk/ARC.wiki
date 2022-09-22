@@ -1,8 +1,8 @@
 # What is conda?
 
-**conda is a package manager**. That means it is used to install, update, uninstall, and otherwise manage software on your machine.
+**Conda is a package manager**. That means it is used to **install, update, uninstall, and otherwise manage** software on your machine.
 
-**What is the advantage of using conda?** Answer: it handles dependencies for you, and installation of software is often as simple as a single command.
+**What is the advantage of using conda?** Answer: it **handles dependencies for you**, and installation of software is often as simple as a single command.
 
 If a program relies on 10 others to run, you only need to ask conda to install the main program; it will automatically find and install the remaining 10 for you.
 
