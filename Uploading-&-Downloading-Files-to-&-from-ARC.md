@@ -32,28 +32,25 @@ The `-v` option simply tells `rsync` to run in **verbose** mode (i.e. to print s
 Another interesting option is the `--delete` option. It is used to delete all files at the <location to copy to> that are ****not**** present in the `location to copy from`. This is useful, for example, when uploading files to ARC but you want to remove other files at the destination that are no longer necessary and were deleted on your local machine.
 
 
+# Upload Files to ARC
 
+To upload a folder to ARC, we can use a command like so:
 
+```
+rsync -av /local/directory/with/fastq-files username@arc.ucalgary.ca:/path/to/location/on/arc/
+```
 
-## Upload raw fastq files to ARC 
+**Note** that here, when we specify the `location to copy to`, we are first specifying our `username@arc.ucalgary.ca`, followed by a ':', followed by the `location to copy to` **on ARC**. Also note that **there is no space before or after the ":"**.
 
-To be able to use this script to create jobs for running FastQC on ARC, we first need to **upload our raw fastq files to ARC**.
+**Also Note** that there is no forward slash ('/') after the name of the first directory we wish to upload -- this means the *entire directory* will be uploaded to our desired location on ARC. If we had included the trailing '/', then only the *contents* of the raw fastq directory would be uploaded, meaning individual raw fastq files.
 
-This can be achieved using the `rsync` command line tool. `rsync` is a good choice because it can pick up where it left off during an upload/download even if the upload/download is suddenly interrupted in the middle of moving a file. It also only uploads/downloads files that are not already present at the destination folder, which means it avoids unnecessary transfer of files, which may be slow for a lot of large files.
-
-The general syntax of `rsync` is `rsync /folder/we/wish/to/upload /folder/we/wish/to/upload/to/`. 
-
-For example, to upload raw fastq files to ARC, we can use a command like:
-
-`rsync -av /local/directory/with/raw/fastq/files username@arc.ucalgary.ca:/path/to/desired/directory/on/arc/`
-
-where we simply replace 
+After running a command like this, you will be prompted for your password (ARC account password). Simply type it and hit 'Enter', and the file upload process will begin.
 
 * `local/directory/with/raw/fastq/files/` with the directory where we have our fastq files stored on our local computer 
 * `username@arc.ucalgary.ca` with our real username for ARC, and 
 * `/path/to/desired/directory/on/arc/` with the folder on ARC where we want our fastq files to reside. 
 
-**Note that there is no forward slash ('/') after the name of the first directory we wish to upload -- this means the *entire directory* will be uploaded to our desired location on ARC.** If we had included the trailing '/', then only the *contents* of the raw fastq directory would be uploaded, meaning individual raw fastq files. **Also note the ':' between our username and the directory to which we are uploading.**
+ **Also note the ':' between our username and the directory to which we are uploading.**
 
 For example, we can upload our raw fastq files residing in `/home/project/raw-fastq-files/` to ARC like so:
 
