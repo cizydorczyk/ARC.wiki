@@ -10,7 +10,7 @@ Conda operates on **environments**, or discrete digital spaces as I think of the
 
 **Environments allow for the compartmentalisation of software** so that different pieces/versions do not interfere with one another.
 
-# Creating environments, activating, and deactivating environments
+# Creating, activating, and deactivating environments
 
 To create a conda environment, we use the following command:
 
