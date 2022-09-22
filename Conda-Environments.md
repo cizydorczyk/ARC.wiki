@@ -75,10 +75,30 @@ conda deactivate
 
 *Note we do not need to specify the name of the environment when deactivating.*
 
+## Checking what environments we have installed
 
-## FastQC conda environment
+To see what environments have already been created, you can use the following command:
 
-The script requires FastQC to be installed in a conda environment on ARC. The conda environment must be named **fastqc-env** (this will be changeable in a future update of the script).
+```
+conda-env list
+```
+
+This will print all installed environments to your terminal.
+
+
+# Creating environments required for this script
+
+This script requires **three environments**:
+
+1. **fastqc-env** containing FastQC installed
+2. **trimmomatic-env** containing Trimmomatic installed
+3. **unicycler-env** containing Unicycler installed
+
+These environments *must* be named as indicated above so that the script can find them. In later versions of the script, this behavior will be updated so that you can tell the script the name of your environment, but for now, this is what they must be called.
+
+
+
+FastQC to be installed in a conda environment on ARC. The conda environment must be named **fastqc-env** (this will be changeable in a future update of the script).
 
 This environment can be created using conda like so:
 
