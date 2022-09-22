@@ -6,7 +6,7 @@
 
 If a program relies on 10 others to run, you only need to ask conda to install the main program; it will automatically find and install the remaining 10 for you.
 
-Conda operates on **environments**, or discrete digital spaces as I think of them. Another analogy is to think of environments as discrete "rooms". Conda can **create, modify, and remove** these environments, and can **install software into specific environments**. The **major advantage of environments** is that they allow for the simultaneous installation of software that has conflicting dependencies (multiple pieces of software that require different versions of the same dependency, for example).
+Conda operates on **environments**, or discrete digital spaces as I think of them. Another analogy is to think of environments as discrete "rooms". Conda can **create, modify, and remove** these environments, and can **install software into specific environments**.
 
 **Environments allow for the compartmentalisation of software** so that different pieces/versions do not interfere with one another.
 
@@ -18,11 +18,12 @@ To create a conda environment, we use the following command:
 conda create -n <name of environment>
 ```
 
-Once an environment is created, we can **activate** it (i.e. enter the room) by typing:
+Once an environment is created, we can **activate** it by typing:
 
 ```
 conda activate <name of environment>
 ```
+*Note: Only by activating an environment can we access the software installed within.*
 
 Once we are finished running whatever software is in our environment (see below), we **deactivate** the environment to return to the base environment like so:
 
