@@ -75,7 +75,7 @@ conda deactivate
 
 *Note we do not need to specify the name of the environment when deactivating.*
 
-## Checking what environments we have installed
+## Check Installed Environments
 
 To see what environments have already been created, you can use the following command:
 
@@ -86,7 +86,7 @@ conda-env list
 This will print all installed environments to your terminal.
 
 
-# Creating environments required for this script
+# Creating Required Environments
 
 This script requires **three environments**:
 
