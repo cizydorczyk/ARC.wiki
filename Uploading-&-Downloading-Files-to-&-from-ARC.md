@@ -29,7 +29,7 @@ The `-a` option tells `rsync` to run in "archive" mode, which in brief, preserve
 
 The `-v` option simply tells `rsync` to run in **verbose** mode (i.e. to print stuff to the terminal).
 
-Another interesting option is the `--delete` option. It is used to delete all files at the destination that are ***not*** present in the 
+Another interesting option is the `--delete` option. It is used to delete all files at the <location to copy to> that are ****not**** present in the <location to copy from>. This is useful, for example, when uploading files to ARC but you want to remove other files at the destination that are no longer necessary and were deleted on your local machine.
 
 
 
