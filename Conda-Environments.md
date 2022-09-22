@@ -61,8 +61,9 @@ conda create -n <name of environment>
 Once an environment is created, we can **activate** it by typing:
 
 ```
-conda activate <name of environment>
+source activate <name of environment>
 ```
+*Note: On ARC, we activate environments using `source` instead of `conda`.*
 
 *Note: Only by activating an environment can we access the software installed within.*
 
@@ -108,7 +109,7 @@ To run FastQC on ARC, we need it installed in its own environment. This can be d
 conda create -n fastqc-env
 
 # Activate fastqc-env:
-conda activate fastqc-env
+source activate fastqc-env
 
 # Install FastQC:
 conda install -c bioconda fastqc
@@ -126,7 +127,7 @@ To run Trimmomatic on ARC, we need it installed in its own environment. This can
 conda create -n trimmomatic-env
 
 # Activate trimmomatic-env:
-conda activate trimmomatic-env
+source activate trimmomatic-env
 
 # Install Trimmomatic:
 conda install -c bioconda trimmomatic
@@ -144,7 +145,7 @@ To run Unicycler on ARC, we need it installed in its own environment. This can b
 conda create -n unicycler-env
 
 # Activate unicycler-env:
-conda activate unicycler-env
+source activate unicycler-env
 
 # Install Unicycler:
 conda install -c bioconda unicycler
@@ -152,26 +153,3 @@ conda install -c bioconda unicycler
 # Deactivate unicycler-env after installation:
 conda deactivate
 ```
-
-
-
-
-
-FastQC to be installed in a conda environment on ARC. The conda environment must be named **fastqc-env** (this will be changeable in a future update of the script).
-
-This environment can be created using conda like so:
-
-```
-# Create conda environment:
-conda create -n fastqc-env
-
-# Activate conda environment:
-source activate fastqc-env
-
-# Install FastQC:
-conda install -c bioconda fastqc
-```
-
-This should work with any (relatively new) version of FastQC. Make sure the conda environment can be activated using `source activate fastqc-env`, as this is the command the script uses to activate the environment.
-
-If the environment is not able to be activated using the above command, try running `conda activate base` first, and then `source activate fastqc-env`. If this fixes the issue, **make sure you activate the base conda environment *prior* to submitting job files created with this script!!!**
