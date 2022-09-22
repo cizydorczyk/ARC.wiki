@@ -1,26 +1,5 @@
 # Setup
 
-## FastQC conda environment
-
-The script requires FastQC to be installed in a conda environment on ARC. The conda environment must be named **fastqc-env** (this will be changeable in a future update of the script).
-
-This environment can be created using conda like so:
-
-```
-# Create conda environment:
-conda create -n fastqc-env
-
-# Activate conda environment:
-source activate fastqc-env
-
-# Install FastQC:
-conda install -c bioconda fastqc
-```
-
-This should work with any (relatively new) version of FastQC. Make sure the conda environment can be activated using `source activate fastqc-env`, as this is the command the script uses to activate the environment.
-
-If the environment is not able to be activated using the above command, try running `conda activate base` first, and then `source activate fastqc-env`. If this fixes the issue, **make sure you activate the base conda environment *prior* to submitting job files created with this script!!!**
-
 ## Upload raw fastq files to ARC 
 
 To be able to use this script to create jobs for running FastQC on ARC, we first need to **upload our raw fastq files to ARC**.
