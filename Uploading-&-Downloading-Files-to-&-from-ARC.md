@@ -13,6 +13,27 @@ This tutorial covers an easy way to use the `rsync` utility to move files to/fro
 
 # Using `rsync`
 
+The general syntax of `rsync` is:
+
+```
+rsync [-options] <location to copy from> <location to copy to>
+```
+
+Options can be omitted if none are desired, but a good set of options to use is `-av`, i.e.
+
+```
+rsync -av <location to copy from> <location to copy to>
+```
+
+The `-a` option tells `rsync` to run in "archive" mode, which in brief, preserves a bunch of modification times, permissions, and other...things...but importantly **runs in recursive mode**, meaning it will copy the directory and all directories in it as well (which `rsync` won't do by default).
+
+The `-v` option simply tells `rsync` to run in **verbose** mode (i.e. to print stuff to the terminal).
+
+Another interesting option is the `--delete` option. It is used to delete all files at the destination that are ***not*** present in the 
+
+
+
+
 
 ## Upload raw fastq files to ARC 
 
