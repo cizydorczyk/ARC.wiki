@@ -43,9 +43,27 @@ sample4_2.fq.gz
 
 # Creating FastQC jobs
 
-There are a LOT of options in this script but we shall walk through them one by one and set the appropriate options for creating FastQC jobs.
+## Required options
 
-### Choose an analysis to create jobs for
+The options required for creating FastQC jobs include:
+
+- `--analysis`
+- `--partitions`
+- `--maxtime`
+- `--memmax`
+- `--num_threads`
+- `--env`
+- `--isolate_list`
+- `--chunk_size`
+- `--fastq_ending`
+- `--pair_ending`
+- `--input_dir`
+- `--output_dir`
+- `--jobs_dir`
+
+Below, we go over what these options mean and how to set them.
+
+## Choose an analysis to create jobs for
 
 The first option we need to set is the `--analysis` option. This tells the script which analysis to create jobs for. The options are 'fastqc', 'trimmomatic', and 'unicycler'.
 
