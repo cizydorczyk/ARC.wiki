@@ -119,9 +119,9 @@ Similarly, whether paired fastq files end with _1 and _2 or _R1 and _R2 is set w
 
 The last option we have to set is the `--prefix` option. This is simply a short prefix to use for our job names. For example, if we set `--prefix fqc`, our output job files will be named `0.fqc.slurm`, `1.fqc.slurm`, etc. (for as many job files as is required to include all samples, based on chunk size set previously).
 
-#### Putting this all together
+### Putting this all together
 
-Putting the above commands together, we get:
+Putting the above options together, we get:
 
 ```
 /path/to/script/create_arc_fastqc_trimmomatic_unicycler_jobs.py --analysis fastqc --partitions single,lattice --num_threads 8 --memmax 0 --maxtime 01:00:00 --isolate_list /home/project/isolate_list.txt --input_dir /home/conrad.izydorczyk/project/raw-fastq-files/ --output_dir /home/conrad.izydorczyk/project/fastqc-output/ --jobs_dir /home/project/fastqc-jobs/ --chunk_size 10 --fastq_ending .fastq.gz --prefix fqc
