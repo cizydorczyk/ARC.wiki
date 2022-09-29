@@ -64,7 +64,7 @@ The options required for creating FastQC jobs include:
 
 Below, we go over what these options mean and how to set them.
 
-## Choose an analysis to create jobs for
+### Choose an analysis to create jobs for
 
 The first option we need to set is the `--analysis` option. This tells the script which analysis to create jobs for. The options are 'fastqc', 'trimmomatic', and 'unicycler'.
 
