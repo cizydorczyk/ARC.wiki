@@ -78,6 +78,7 @@ Since we are interested in running FastQC, we shall set this option to 'fastqc' 
 
 Since we will be submitting jobs on ARC, we need to specify the relevant ARC parameters that tell the ARC scheduler what resources we are requesting.
 
+* `--env` This is the name of the conda environment in which FastQC is installed. For example, if FastQC was installed in an environment called `fastqc-env`, then we set this option like so: `--env fastqc-env`
 * `--partitions` This tells ARC which partitions we wish to use to run our jobs. Safe bets are the **single** and **lattice** partitions, as these are rarely used yet have enough cores for our needs and should run quickly. We can specify multiple partitions using a comma between partition names (with no space before/after the comma). So, if we wish to select both the single and lattice partitions, we would set this to: `--partitions single,lattice`
 * `--num_threads` tells ARC how many cores we wish to use for each job. This is related to which ARC partitions we wish to use. Assuming we will use the **single** and **lattice** partitions, each of which have 8 cores available, we will set this to 8 like so: `--num_threads 8`
 * `--memmax` This tells ARC the maximum amount of memory our jobs will use, and in turn, how much memory ARC should give our jobs. While FastQC is not particularly memory intensive, we will set this to **0**, which is a special way of telling ARC to give us all the memory the requested partitions have. *Note that this corresponds to ~12GB for the single and lattice partitions.* We can set this option like so: `--memmax 0`
@@ -118,7 +119,10 @@ Similarly, whether paired fastq files end with _1 and _2 or _R1 and _R2 is set w
 
 The last option we have to set is the `--prefix` option. This is simply a short prefix to use for our job names. For example, if we set `--prefix fqc`, our output job files will be named `0.fqc.slurm`, `1.fqc.slurm`, etc. (for as many job files as is required to include all samples, based on chunk size set previously).
 
-#### Putting this all together, we get the following command:
+#### Putting this all together
+
+Putting the above commands together, we get:
+
 ```
 /path/to/script/create_arc_fastqc_trimmomatic_unicycler_jobs.py --analysis fastqc --partitions single,lattice --num_threads 8 --memmax 0 --maxtime 01:00:00 --isolate_list /home/project/isolate_list.txt --input_dir /home/conrad.izydorczyk/project/raw-fastq-files/ --output_dir /home/conrad.izydorczyk/project/fastqc-output/ --jobs_dir /home/project/fastqc-jobs/ --chunk_size 10 --fastq_ending .fastq.gz --prefix fqc
 ```
