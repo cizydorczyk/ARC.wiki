@@ -75,61 +75,68 @@ python /path/to/create_arc_fastqc_trimmomatic_unicycler_jobs.py --help
 Regardless of how you run the script (as an executable program or as a python script), you should get the following help menu when testing the installation as above:
 
 ```
-usage: create_arc_trimmomatic_jobs.py [-h] -an str [-nt int] [-mx int] -mt
-                                      MAXTIME [-p str] -i file -cs int
-                                      [-fe str] -d path/to/dir -o path/to/dir
-                                      -j path/to/dir -pre str [-a file]
-                                      [-ml int] [-r int] [-q int] [-mo str]
-                                      [-dp float] [-mc int]
+$ create_arc_fastqc_trimmomatic_unicycler_jobs.py --help
+usage: create_arc_fastqc_trimmomatic_unicycler_jobs.py [-h] -an str [-nt int]
+                                                       [-mx int] -mt MAXTIME
+                                                       [-p str] -i file -cs
+                                                       int [-fe str] -pe str
+                                                       -d path/to/dir -o
+                                                       path/to/dir -j
+                                                       path/to/dir -pre str -e
+                                                       str [-a file] [-ml int]
+                                                       [-r int] [-q int]
+                                                       [-mo str] [-dp float]
+                                                       [-mc int]
 
-Create Trimmomatic or FastQC jobs for ARC.
+Create FastQC, Trimmomatic, Unicycler, or SKESA jobs for ARC.
 
 optional arguments:
   -h, --help            show this help message and exit
   -an str, --analysis str
-                        Analysis to run, one of: trimmomatic or fastqc.
-                        Required for FastQC and Trimmomatic. (default: None)
+                        Analysis to run, one of: fastqc, trimmomatic,
+                        unicycler, or skesa. Required. (default: None)
   -nt int, --num_threads int
                         Number of threads to use for job. Set based on
                         partitions desired. Default=8 appropriate for
                         partitions single,lattice. (default: 8)
   -mx int, --memmax int
                         Max memory to use for job in MB; default=all available
-                        (0). Required for FastQC and Trimmomatic. (default: 0)
+                        (0). Required. (default: 0)
   -mt MAXTIME, --maxtime MAXTIME
-                        max time for job to run. Required for FastQC and
-                        Trimmomatic. (default: None)
+                        max time for job to run. Required. (default: None)
   -p str, --partitions str
                         ARC partitions to use, comma-separated list;
-                        default="single,lattice". Required for FastQC and
-                        Trimmomatic. (default: single,lattice)
+                        default="single,lattice". Required. (default:
+                        single,lattice)
   -i file, --isolate_list file
                         path to isolate list on local computer; one isolate
-                        per line in list. Required for FastQC and Trimmomatic.
-                        (default: None)
+                        per line in list. Required. (default: None)
   -cs int, --chunk_size int
                         number of isolates (chunk) to analyze in one job file.
-                        Required for FastQC and Trimmomatic. Recommended size
-                        for Unicycler = 1. (default: None)
+                        Required. Recommended size for Unicycler = 1.
+                        (default: None)
   -fe str, --fastq_ending str
                         fastq file ending, one of: .fastq, .fq, .fastq.gz, or
-                        .fq.gz. Required for FastQC and Trimmomatic. (default:
-                        .fastq.gz)
+                        .fq.gz. Required. (default: .fastq.gz)
+  -pe str, --pair_ending str
+                        how forward/reverse read pairs are specified. One of
+                        _1,_2 or _R1,_R2. (default: None)
   -d path/to/dir, --input_dir path/to/dir
                         input directory on ARC containing fastq files to be
-                        trimmed. Default = current dir. Required for FastQC
-                        and Trimmomatic. (default: None)
+                        trimmed. Default = current dir. Required. (default:
+                        None)
   -o path/to/dir, --output_dir path/to/dir
                         output directory on ARC where trimmed files will be
-                        placed. Default = current dir. Required for FastQC and
-                        Trimmomatic. (default: None)
+                        placed. Default = current dir. Required. (default:
+                        None)
   -j path/to/dir, --jobs_dir path/to/dir
                         directory (local) to write job files to. default =
-                        current dir. Required for FastQC and Trimmomatic.
-                        (default: None)
+                        current dir. Required. (default: None)
   -pre str, --prefix str
                         job name prefix for job scripts, .out, and .err files.
-                        Required for FastQC and Trimmomatic. (default: None)
+                        Required. (default: None)
+  -e str, --env str     Conda environment on ARC that has desired analysis
+                        software installed. Required. (default: None)
   -a file, --adapters_file file
                         path to adapters file on ARC. Required for
                         Trimmomatic. (default: None)
