@@ -64,7 +64,7 @@ The options required for creating FastQC jobs include:
 
 Below, we go over what these options mean and how to set them.
 
-### Choose an analysis to create jobs for
+## Choose an analysis to create jobs for
 
 The first option we need to set is the `--analysis` option. This tells the script which analysis to create jobs for. The options are 'fastqc', 'trimmomatic', and 'unicycler'.
 
@@ -74,7 +74,7 @@ Since we are interested in running FastQC, we shall set this option to 'fastqc' 
 /path/to/script/create_arc_fastqc_trimmomatic_unicycler_jobs.py --analysis fastqc
 ```
 
-### Set the relevant ARC parameters
+## Set the relevant ARC parameters
 
 Since we will be submitting jobs on ARC, we need to specify the relevant ARC parameters that tell the ARC scheduler what resources we are requesting.
 
@@ -90,7 +90,7 @@ Putting this all together with the above selection of an analysis type, our comm
 /path/to/script/create_arc_fastqc_trimmomatic_unicycler_jobs.py --analysis fastqc --partitions single,lattice --num_threads 8 --memmax 0 --maxtime 01:00:00
 ```
 
-### Set job specific parameters
+## Set job specific parameters
 
 We now need to tell the script about our input/output files/directories, where our isolate list is, and where we want the script to write our job files to.
 
