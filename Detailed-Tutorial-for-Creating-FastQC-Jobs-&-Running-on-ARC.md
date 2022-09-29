@@ -60,6 +60,7 @@ The options required for creating FastQC jobs include:
 - `--input_dir`
 - `--output_dir`
 - `--jobs_dir`
+- `--prefix`
 
 Below, we go over what these options mean and how to set them.
 
